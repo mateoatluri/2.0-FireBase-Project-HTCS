@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Click Counter</title>
+    <link rel="stylesheet" href="dunk-scene.css">
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            min-height: 100svh;
+            display: grid;
+            place-items: center;
+            background: linear-gradient(135deg, #003d25, #008348 55%, #7ad957);
+            font-family: Arial, sans-serif;
+        }
+        #logo {
+            position: fixed;
+            top: 24px;
+            right: 24px;
+            width: clamp(80px, 18vw, 150px);
+            z-index: 12;
+            padding: 0;
+            border: 0;
+            border-radius: 0;
+            background: transparent;
+            box-shadow: none;
+            filter: drop-shadow(0 8px 14px #002b2760);
+        }
+        #logo:hover { background: transparent; }
+        #logo img { display: block; width: 100%; }
+        button {
+            padding: 22px 40px;
+            border: 2px solid white;
+            border-radius: 999px;
+            background: white;
+            color: #005c32;
+            font: bold 24px Arial, sans-serif;
+            cursor: pointer;
+            box-shadow: 0 12px 35px #002b2750;
+        }
+        button:hover { background: #e7ffe6; }
+        button:active { transform: scale(.96); }
+        button:focus-visible { outline: 3px solid #ffdb70; outline-offset: 6px; }
+        #increment { position: relative; z-index: 12; }
+        #name-prompt {
+            width: min(420px, calc(100vw - 32px));
+            padding: 28px;
+            border: 0;
+            border-radius: 20px;
+            color: #005c32;
+            font-size: 16px;
+        }
+        #name-prompt::backdrop { background: #002b2799; }
+        #name-prompt h1 { margin: 0 0 12px; font-size: 28px; }
+        #name-prompt p { line-height: 1.5; }
+        #name-prompt label { display: block; font-weight: bold; }
+        #name-prompt input {
+            width: 100%;
+            margin: 8px 0 20px;
+            padding: 12px;
+            border: 2px solid #008348;
+            border-radius: 8px;
+            font: inherit;
+        }
+        #name-prompt button { padding: 12px 24px; background: #005c32; color: white; font-size: 18px; }
+        .growing-name {
+            position: fixed;
+            left: 0;
+            bottom: 0;
+            z-index: 10;
+            display: grid;
+            place-items: center;
+            overflow: hidden;
+            background: #e7ffe6;
+            color: #005c32;
+            border: 2px solid #005c32;
+            border-radius: 0 18px 0 0;
+            box-shadow: 0 0 40px #002b2740;
+            pointer-events: none;
+        }
+        .growing-name span { font: bold 24px/1 Arial, sans-serif; white-space: pre; }
+        .growing-name.is-growing {
+            transition: width 350ms ease-out, height 350ms ease-out, border-radius 350ms ease-out;
+        }
+        .growing-name.is-growing span { transition: transform 350ms ease-out; }
+        @media (prefers-reduced-motion: reduce) {
+            .growing-name.is-growing, .growing-name.is-growing span { transition: none; }
+        }
+
+    </style>
+</head>
+<body>
+    <!-- Logo source: https://cdn.nba.com/logos/nba/1610612738/primary/L/logo.svg -->
+    <button type="button" id="logo" aria-label="Reset counter and enter your name again" title="Reset counter and name">
+        <img src="celtics.svg" alt="Boston Celtics">
+    </button>
+    <button type="button" id="increment">Click me · <span id="count" aria-live="polite">0</span></button>
+    <dialog id="name-prompt" aria-labelledby="name-title">
+        <form id="name-form">
+            <h1 id="name-title">What's your name?</h1>
+            <p>Your name grows every time you click the counter. Reloading keeps its size. Keep clicking to put your name on LeBron’s jersey and watch Tatum dunk over him!</p>
+            <label for="visitor-name">Your name</label>
+            <input id="visitor-name" name="name" autocomplete="given-name" maxlength="60" required autofocus>
+            <button type="submit">Let's go</button>
+        </form>
+    </dialog>
+    <script src="scripts/dunk-scene.js"></script>
+    <script src="scripts/counter-name.js"></script>
+
+    <script>
+        const storageKey = 'celticsClickCount';
+        let count = Number(localStorage.getItem(storageKey)) || 0;
+        document.getElementById('count').textContent = count;
+        const logo = document.getElementById('logo');
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+        let animation;
+        logo.addEventListener('click', () => {
+            localStorage.removeItem(storageKey);
+            localStorage.removeItem('celticsGrowingName');
+            window.location.reload();
+        });
+        document.getElementById('increment').addEventListener('click', function () {
+            count++;
+            localStorage.setItem(storageKey, count.toString());
+            document.getElementById('count').textContent = count;
+            if (animation) animation.cancel();
+            animation = logo.animate(
+                reducedMotion.matches
+                    ? [{ opacity: 0.5 }, { opacity: 1 }]
+                    : [
+                        { transform: 'rotate(0deg) scale(1)' },
+                        { transform: 'rotate(180deg) scale(1.2)' },
+                        { transform: 'rotate(360deg) scale(1)' }
+                    ],
+                { duration: reducedMotion.matches ? 150 : 650, easing: 'ease-out' }
+            );
+        });
+    </script>
+</body>
+</html>

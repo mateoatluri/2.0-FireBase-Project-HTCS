@@ -1,12 +1,57 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Canvas Game</title>
-  </head>
-  <body>
-    <canvas id="gameCanvas" width="1000" height="1000" style="background-color: lightblue;"></canvas>
-    <script src="scripts/game.js"></script>
-  </body>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071c17">
+  <meta name="description" content="Play one-on-one basketball against the CPU in the Garden. First to 11, twos and threes, make it take it.">
+  <title>Garden After Hours · 1 on 1</title>
+  <link rel="stylesheet" href="game.css">
+  <script defer src="scripts/game3d.js"></script>
+  <script defer src="scripts/game.js"></script>
+</head>
+<body>
+  <main class="game-shell">
+    <header class="game-header">
+      <a class="home-link" href="index.html">THE GARDEN <span>/ AFTER HOURS</span></a>
+      <div class="header-actions"><button id="crowd-sound" type="button" aria-pressed="true" aria-label="Toggle crowd sounds">Crowd: on</button><button id="pause" type="button">Pause <kbd>Esc</kbd></button><button id="restart" type="button">New game</button></div>
+    </header>
+    <section class="scoreboard" aria-label="Scoreboard">
+      <div class="team you"><span class="team-label"><i></i> YOU<small class="heat-label" id="you-heat"></small></span><strong id="you-score">00</strong></div>
+      <div class="match-info"><p>ONE COURT. ONE OPPONENT.</p><h1>Garden After Hours</h1><span>FIRST TO 11 <b>·</b> 2s &amp; 3s <b>·</b> MAKE IT, TAKE IT</span></div>
+      <div class="team cpu"><span class="team-label">CPU <i></i><small class="heat-label" id="cpu-heat"></small></span><strong id="cpu-score">00</strong></div>
+    </section>
+    <section class="arena" aria-label="Basketball game">
+      <canvas id="game3dCanvas" width="1000" height="760" hidden aria-hidden="true"></canvas>
+      <canvas id="gameCanvas" width="1000" height="760" tabindex="0" aria-label="Basketball court. WASD to move. Hold Shift to slide on defense. J to crossover or steal; E also steals. K to step back. Space near the rim to animate a dunk. Hold and release Space farther out to shoot or tap Space to block on defense. Touch controls are below."></canvas>
+      <div class="court-scoreboard" aria-label="Live score">
+        <span class="court-team">YOU <strong id="court-you-score">00</strong></span>
+        <span class="court-match">FIRST TO 11<small id="cpu-level">Normal</small></span>
+        <span class="court-team court-cpu"><strong id="court-cpu-score">00</strong> CPU</span>
+      </div>
+      <span id="score-announcement" class="sr-only" role="status" aria-live="polite"></span>
+      <div class="court-status"><span id="possession">YOUR BALL</span><span id="clock">24</span></div>
+      <div class="play-call" id="play-call" role="status" aria-live="polite">Welcome to your home court.</div>
+      <div class="overlay" id="overlay">
+        <div class="intro-card">
+          <span class="small-label">THE LIGHTS ARE STILL ON.</span>
+          <h2 id="overlay-title">Own the night.</h2>
+          <p id="overlay-description">One on one against the CPU. First to 11 wins.<br>Score 2 inside the arc, 3 outside. Make it, take it.</p>
+          <div class="mode-picker" id="mode-picker"><label for="game-mode">Play style</label><select id="game-mode"><option value="2d">2D · Classic court</option><option value="3d">3D · Under the lights</option></select></div><p id="mode-note" class="mode-note" role="status">Same court. Same rules. Choose your perspective.</p>
+          <div class="intro-controls" id="intro-controls"><p><kbd>WASD</kbd> Move</p><p><kbd>SHIFT + WASD</kbd> Defense slide</p><p><kbd>J</kbd> Cross / steal <span>(E also steals)</span></p><p><kbd>K</kbd> Step-back</p><p><kbd>SPACE</kbd> Shoot / dunk / block</p></div><p class="meter-tip">Release in green: 2D ~0.45s · 3D ~0.21s.<br>A close defender shrinks your green window.</p>
+
+          <div class="difficulty-picker" id="difficulty-picker"><label for="difficulty">CPU difficulty</label><select id="difficulty"><option value="easy">Easy</option><option value="normal" selected>Normal</option><option value="hard">Hard</option></select></div>
+          <button class="play-button" id="play" type="button">Let’s play</button>
+          <p class="small-print">Create space. Time your release. Run the Garden.</p>
+        </div>
+      </div>
+    </section>
+    <section class="game-footer" aria-label="Game controls">
+      <div class="control-guide"><span><kbd>WASD</kbd> Move</span><span><kbd>SHIFT</kbd> Hold to slide</span><span><kbd>J / E</kbd> Cross / steal</span><span><kbd>K</kbd> Step-back</span><span><kbd>SPACE</kbd> Shoot / dunk / block</span></div>
+      <div class="shot-panel"><div class="meter-label"><span id="shot-label">SHOT TIMING</span><span id="shot-feedback">Hold Space to charge</span></div><div class="shot-meter"><div class="green-zone" id="green-zone"></div><div id="meter-fill"></div><i id="meter-marker"></i></div></div>
+    </section>
+    <div class="touch-controls" aria-label="Touch controls"><div class="dpad"><button data-key="KeyW" aria-label="Move up">W</button><button data-key="KeyA" aria-label="Move left">A</button><button data-key="KeyS" aria-label="Move down">S</button><button data-key="KeyD" aria-label="Move right">D</button></div><div class="touch-actions"><button data-key="KeyJ">Cross / steal</button><button data-key="ShiftLeft">Hold to slide</button><button data-key="KeyK">Step-back</button><button data-key="Space" class="touch-shoot">Shoot / dunk / block</button></div></div>
+    <p class="rule-note">Press Space near the rim to play the dunk animation. Hold and release Space farther out to shoot. Cross as a defender reaches to break ankles. Three made shots in a row = ON FIRE. Clear beyond the flashing arc after a steal or defensive rebound.</p>
+  </main>
+</body>
 </html>

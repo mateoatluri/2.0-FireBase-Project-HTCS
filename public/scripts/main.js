@@ -20,10 +20,8 @@ class Main {
   displayCount() {
     this.incrementCount();
     // Update count in div id count
-    document.getElementById("count").innerHTML =
-      "You have NOTTTT visited this page " +
-      localStorage.getItem(this.pageViewsKey) +
-      " times.";
+    document.getElementById("count").textContent =
+      localStorage.getItem(this.pageViewsKey);
   }
 }
 

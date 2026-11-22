@@ -1,2 +1,12 @@
 # BasicStaticWebsite
 This is static website content for learning HTML and CSS
+
+Run `./basicsite` to serve the site at http://localhost:8000, then choose **Play 1 on 1 vs. CPU** on the homepage.
+
+Choose **2D · Classic court** or **3D · Under the lights** under Play style in the main menu. Both modes use the same controls, difficulty, and rules. The 3D mode uses a fixed elevated camera, jointed players, bouncing dribbles and crossovers, jump shots, dunks, rim deflections, and gravity-driven rebounds. It runs locally with WebGL and needs no downloaded game assets or libraries. The 3D camera uses a lower perspective, slim articulated players, and a proportionate basket. Arms have fixed bone lengths; steals need actual hand contact. Dribbles, crossovers, shooting follow-through, and ankle-break recovery share the same body poses as gameplay. Shots rise above the rim and descend through it. CPU defense has reaction delays, limited acceleration, and occasional misreads, scaled by difficulty. Its shot meter fills in 0.30 seconds; press Space to jump immediately and release near 0.21 seconds for the narrower green window. Blocks require close position, matching height, and early timing. Choose **New game** to switch modes.
+
+Garden After Hours controls: **WASD** to move, **J** to cross over (or **J/E** to steal on defense), **Shift + WASD** to slide on defense, **K** to step back, and **Space** near the rim to start a dunk animation. **Hold Space and release in green** to shoot; the slower meter reaches its target in about 0.45 seconds, and its green window shrinks as the defender crowds you. Choose Easy, Normal, or Hard in the pregame menu to scale CPU speed, accuracy, and reactions. New game returns to that menu. A scoreboard inside the arena keeps both scores visible during play. **Tap Space** on defense to jump and block a live shot or dunk. **Esc** pauses. Touch controls are also available. First to 11 wins, with 2s and 3s and make-it-take-it. Clear beyond the arc after a defensive rebound or steal.
+
+Crossovers recharge in 0.23 seconds. Reaching for a steal during a nearby crossover causes an ankle-break knockdown for either defender. Three consecutive made attempts put that shooter on fire with a flaming ball; a miss or block ends the streak. Team-colored fans cheer and clap when their team scores. Use **Crowd: on/off** to mute the synthesized crowd sounds. The three-point arc flashes while the ball must be cleared.
+
+Run gameplay checks with `node --test tests/game.test.cjs` (no dependencies required).

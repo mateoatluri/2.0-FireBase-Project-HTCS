@@ -3,28 +3,38 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Static Website</title>
+    <meta name="theme-color" content="#082f29">
+    <meta name="description" content="A little Celtics magic, under a painted sky. Step into the Garden and make every click count.">
+    <title>A Starry Night in the Garden</title>
     <link rel="stylesheet" href="style.css">
     <script defer src="scripts/main.js"></script>
 </head>
 <body>
-    <section id="section1" class="page-section">
-        <h1>Welcome to Section 000</h1>
-        <p>Content for section 1 goes here.</p>
-    </section>
-    
-    <section id="section2" class="page-section">
-        <h1>Welcome to Section 2</h1>
-        <p>Content for section 2 goes here.</p>
-    </section>
-    
-    <section id="section3" class="page-section">
-        <h1>Welcome to Section 3</h1>
-        <p>Content for section 3 goes here.</p>
-    </section>
-
-    <section id="counter" class="page-section">
-        <h1>Counter</h1>
-        <p>Count: <span id="count">0</span></p>
+    <div class="night-sky" aria-hidden="true"></div>
+    <div class="page-shell">
+        <header class="site-header">
+            <a class="brand" href="index.html" aria-label="The Garden home">
+                <img src="celtics.svg" alt="" width="52" height="52">
+                <span>The Garden<span class="brand-caption">A LITTLE CELTICS MAGIC</span></span>
+            </a>
+            <a class="header-link" href="counter.html">Enter the Garden</a>
+        </header>
+        <main>
+            <section class="hero" aria-labelledby="hero-title">
+                <p class="eyebrow"><span></span> BOSTON GREEN. STARRY NIGHT.</p>
+                <h1 id="hero-title">A starry night<br>in the <em>Garden.</em></h1>
+                <p class="hero-description">A little paint. A lot of Celtic pride.<br>Step under the swirling sky and make<br class="desktop-break"> every click a little more legendary.</p>
+                <a class="primary-link" href="counter.html">Let’s make some magic <span class="button-star" aria-hidden="true">✦</span></a>
+                <a class="basketball-link" href="game.html">Play 1 on 1 vs. CPU <span>First to 11 · Make it, take it</span></a>
+                <p class="hero-note">Your name. Your clicks. Your moment on the court.</p>
+            </section>
+            <section class="garden-notes" aria-label="Inside the Garden">
+                <div class="note-intro"><span class="little-star" aria-hidden="true">✦</span><p>A different kind<br>of home court.</p></div>
+                <a class="feature-link" href="counter.html"><span class="feature-label">MAKE YOUR MARK</span><span class="feature-title">Every click counts.</span><span class="feature-description">Watch your name grow. Keep the magic going.</span></a>
+                <a class="feature-link" href="game.html"><span class="feature-label">OWN THE NIGHT</span><span class="feature-title">Your court. Your game.</span><span class="feature-description">Play 1 on 1 against the CPU. First to 11.</span></a>
+            </section>
+        </main>
+        <footer><p>Made of green &amp; a little stardust.</p><p class="visit-count">Visits to the Garden <span id="count">0</span></p></footer>
+    </div>
 </body>
 </html>
