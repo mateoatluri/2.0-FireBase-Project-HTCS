@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Click Counter</title>
     <link rel="stylesheet" href="dunk-scene.css">
+    <link rel="stylesheet" href="leaderboard.css">
     <style>
         * { box-sizing: border-box; }
         body {
@@ -93,51 +94,45 @@
     </style>
 </head>
 <body>
+    <a class="counter-home" href="index.html">Home</a>
     <!-- Logo source: https://cdn.nba.com/logos/nba/1610612738/primary/L/logo.svg -->
     <button type="button" id="logo" aria-label="Reset counter and enter your name again" title="Reset counter and name">
         <img src="celtics.svg" alt="Boston Celtics">
     </button>
     <button type="button" id="increment">Click me · <span id="count" aria-live="polite">0</span></button>
+    <p id="run-time" role="timer" aria-live="off">Time · 0.000 s</p>
+    <span id="run-result" class="sr-only" role="status"></span>
+    <button type="button" id="leaderboard-open">Leaderboard</button>
+    <dialog id="leaderboard-dialog" aria-labelledby="leaderboard-title">
+        <div class="leaderboard-heading">
+            <h2 id="leaderboard-title">Garden leaderboard</h2>
+            <button type="button" id="leaderboard-close">Close</button>
+        </div>
+        <a href="index.html">Home</a>
+        <p>Top 10 · Fastest to 31 clicks</p>
+        <ol id="leaderboard-list"></ol>
+        <p id="leaderboard-empty" hidden>No finish times yet. Be the first to finish!</p>
+        <p id="leaderboard-status" role="status">Connecting to the leaderboard…</p>
+        <p class="leaderboard-note">The timer starts on your first click and stops at 31. Fastest time wins. Resetting keeps your personal best. Each browser has its own entry.</p>
+    </dialog>
     <dialog id="name-prompt" aria-labelledby="name-title">
         <form id="name-form">
             <h1 id="name-title">What's your name?</h1>
-            <p>Your name grows every time you click the counter. Reloading keeps its size. Keep clicking to put your name on LeBron’s jersey and watch Tatum dunk over him!</p>
+            <p>Race to 31 clicks! Timing starts on your first click. Your name grows with each click, and reloading keeps the timer running. Keep clicking to put your name on LeBron’s jersey and watch Tatum dunk over him!</p>
             <label for="visitor-name">Your name</label>
             <input id="visitor-name" name="name" autocomplete="given-name" maxlength="60" required autofocus>
+            <p id="name-error" role="alert"></p>
             <button type="submit">Let's go</button>
+            <div class="name-navigation">
+                <button type="button" id="name-leaderboard-open">View leaderboard</button>
+                <a href="index.html">Home</a>
+            </div>
         </form>
     </dialog>
     <script src="scripts/dunk-scene.js"></script>
+    <script src="scripts/counter.js"></script>
     <script src="scripts/counter-name.js"></script>
 
-    <script>
-        const storageKey = 'celticsClickCount';
-        let count = Number(localStorage.getItem(storageKey)) || 0;
-        document.getElementById('count').textContent = count;
-        const logo = document.getElementById('logo');
-        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-        let animation;
-        logo.addEventListener('click', () => {
-            localStorage.removeItem(storageKey);
-            localStorage.removeItem('celticsGrowingName');
-            window.location.reload();
-        });
-        document.getElementById('increment').addEventListener('click', function () {
-            count++;
-            localStorage.setItem(storageKey, count.toString());
-            document.getElementById('count').textContent = count;
-            if (animation) animation.cancel();
-            animation = logo.animate(
-                reducedMotion.matches
-                    ? [{ opacity: 0.5 }, { opacity: 1 }]
-                    : [
-                        { transform: 'rotate(0deg) scale(1)' },
-                        { transform: 'rotate(180deg) scale(1.2)' },
-                        { transform: 'rotate(360deg) scale(1)' }
-                    ],
-                { duration: reducedMotion.matches ? 150 : 650, easing: 'ease-out' }
-            );
-        });
-    </script>
+    <script type="module" src="scripts/counter-leaderboard.js"></script>
 </body>
 </html>

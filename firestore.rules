@@ -1,0 +1,29 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /leaderboard/{userId} {
+      allow get: if request.auth != null;
+      allow list: if request.auth != null && request.query.limit <= 10;
+      allow create, update: if request.auth != null
+        && request.auth.uid == userId
+        && request.resource.data.keys().hasAll(['name', 'elapsedMs', 'updatedAt'])
+        && request.resource.data.keys().hasOnly(['name', 'elapsedMs', 'updatedAt'])
+        && request.resource.data.name is string
+        && request.resource.data.name.size() > 0
+        && request.resource.data.name.size() <= 60
+        && request.resource.data.elapsedMs is int
+        && request.resource.data.elapsedMs > 0
+        && request.resource.data.elapsedMs <= 9007199254740991
+        && request.resource.data.updatedAt == request.time
+        && (resource == null || !resource.data.keys().hasAny(['elapsedMs'])
+          || request.resource.data.elapsedMs <= resource.data.elapsedMs);
+      allow delete: if false;
+    }
+    // Preserve the pre-existing temporary policy for unrelated collections.
+    // Exclude leaderboard so this broad rule cannot bypass its ownership checks.
+    match /{collection}/{document=**} {
+      allow read, write: if collection != 'leaderboard'
+        && request.time < timestamp.date(2027, 1, 2);
+    }
+  }
+}

@@ -68,14 +68,37 @@
     }
 
     prompt.addEventListener('cancel', event => event.preventDefault());
-    input.addEventListener('input', () => input.setCustomValidity(''));
-    document.getElementById('name-form').addEventListener('submit', event => {
+    const nameError = document.getElementById('name-error');
+    let checkingName = false;
+    input.addEventListener('input', () => {
+        input.setCustomValidity('');
+        nameError.textContent = '';
+    });
+    document.getElementById('name-form').addEventListener('submit', async event => {
         event.preventDefault();
+        if (checkingName) return;
         const name = input.value.trim();
         if (!name) {
             input.setCustomValidity('Please enter your name.');
             input.reportValidity();
             return;
+        }
+        checkingName = true;
+        const submit = event.currentTarget.querySelector('[type="submit"]');
+        submit.disabled = true;
+        input.readOnly = true;
+        nameError.textContent = 'Checking name availability…';
+        try {
+            if (!window.checkLeaderboardName) throw new Error('The leaderboard is still connecting. Please try again.');
+            await window.checkLeaderboardName(name);
+            nameError.textContent = '';
+        } catch (error) {
+            nameError.textContent = error.message;
+            return;
+        } finally {
+            checkingName = false;
+            submit.disabled = false;
+            input.readOnly = false;
         }
         state = { name, stage: 0, growthSteps: fullScreenStage };
         save();

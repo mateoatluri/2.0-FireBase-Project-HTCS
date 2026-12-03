@@ -10,3 +10,17 @@ Garden After Hours controls: **WASD** to move, **J** to cross over (or **J/E** t
 Crossovers recharge in 0.23 seconds. Reaching for a steal during a nearby crossover causes an ankle-break knockdown for either defender. Three consecutive made attempts put that shooter on fire with a flaming ball; a miss or block ends the streak. Team-colored fans cheer and clap when their team scores. Use **Crowd: on/off** to mute the synthesized crowd sounds. The three-point arc flashes while the ball must be cleared.
 
 Run gameplay checks with `node --test tests/game.test.cjs` (no dependencies required).
+
+## Counter leaderboard
+
+The counter connects to Firestore in `website-hosting-htcs` using the public web configuration in `public/scripts/firebase.js`. Enable **Authentication → Sign-in method → Anonymous** in the Firebase console. Visitors sign in silently; each browser gets one leaderboard entry, with the display name already entered on the counter page.
+
+Choose **Leaderboard** on the counter page to see the live top 10 fastest times to reach 31 clicks, in seconds. Timing starts on the first click and ends on the 31st, when the button stops and the dunk scene plays. Reloading includes time spent away. Reset with the Celtics logo to race again. Untimed runs from the older counter restart at zero when first opened after this update.
+
+The name prompt includes **View leaderboard** and **Home**, so visitors can browse scores or leave before entering a name. **Home** is also available during a run, in the leaderboard, and on the basketball page. New names require a live leaderboard connection and are checked against other visitors in the current top 10, ignoring case and repeated spaces. The same check runs again before saving a finish time; visitors may reuse their own browser's name. These client checks do not enforce uniqueness against modified clients or simultaneous submissions.
+
+The `leaderboard` collection is created automatically on the first completed run. Documents use the anonymous user’s UID as their ID and contain `name` (string), `elapsedMs` (positive integer), and `updatedAt` (server timestamp). Only a faster personal best replaces a timed entry. Pending finish times survive a reload and retry when connected. Legacy click-only entries are excluded from the timed ranking and replaced when that visitor completes a timed run. Clearing browser data creates a new identity.
+
+Publish rules with `firebase deploy --only firestore:rules`, and publish site changes with `firebase deploy --only hosting`. The leaderboard rules permit authenticated top-10 reads and validated writes to the visitor's own entry. They preserve the existing temporary rules for other collections, which expire January 2, 2027. Client-submitted times are suitable for a casual leaderboard; they do not prove that clicks happened.
+
+Run timing, name, and leaderboard checks with `node --test tests/counter.test.cjs tests/counter-name.test.cjs tests/leaderboard.test.cjs`. Firebase is loaded from its CDN, so the shared leaderboard and new name checks require internet access. Previously started runs continue locally if the connection fails. Firebase setup follows the [official web SDK documentation](https://firebase.google.com/docs/web/alt-setup).
